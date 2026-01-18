@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise | Abdullah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --p: #fce4ec; --l: #ba68c8; --d: #4a148c; --gold: #b39359; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; font-family: 'Montserrat', sans-serif; background: var(--p); overflow: hidden; color: var(--d); }
+
+        .bg-animate { position: fixed; top: -10%; pointer-events: none; z-index: 5; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+
+        .full-screen { position: fixed; inset: 0; background: var(--p); z-index: 200; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+        #countdown-screen { display: none; z-index: 210; }
+        #countdown-num { font-size: 8rem; font-weight: 800; color: var(--l); font-family: 'Dancing Script'; text-shadow: 4px 4px 0px white; }
+
+        .container { height: 100vh; width: 100%; display: flex; justify-content: center; align-items: center; position: relative; z-index: 100; }
+        .card { display: none; width: 88%; max-width: 420px; background: rgba(255,255,255,0.92); backdrop-filter: blur(15px); padding: 40px 30px; border-radius: 45px; text-align: center; border: 6px solid white; box-shadow: 0 25px 50px rgba(186,104,200,0.3); animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .card.active { display: block; }
+        @keyframes popUp { from { opacity: 0; transform: scale(0.8) translateY(40px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--l); margin: 0; }
+        p { font-size: 1.05rem; color: #333; line-height: 1.6; font-weight: 600; margin: 20px 0; }
+        .from-tag { font-family: 'Dancing Script', cursive; font-weight: 800; font-size: 2rem; color: var(--gold); margin-top: 20px; display: block; }
+
+        .btn-luxury { background: var(--d); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-weight: 800; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; min-width: 150px; box-shadow: 0 8px 20px rgba(74,20,140,0.2); }
+    </style>
+</head>
+<body onclick="heavyBurst(event)">
+
+    <div id="shower-layer"></div>
+
+    <div id="welcome-screen" class="full-screen">
+        <h1>Hi Meri Pyari Sister! 🌸</h1>
+        <p>Aapke liye Dhadkan song ke sath surprise tayyar hai.</p>
+        <button class="btn-luxury" onclick="startExperience(event)">Play Music & Start ✨</button>
+        <div class="from-tag">From Abdullah</div>
+    </div>
+
+    <div id="countdown-screen" class="full-screen">
+        <h1 style="font-size: 1.5rem; letter-spacing: 3px;">SABAR KARO...</h1>
+        <div id="countdown-num">10</div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="dhadkan.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="s1" class="card">
+            <h1>Suno Sister! 🌸</h1>
+            <p>Aaj aapka birthday hai, is liye socha thora special feel karwaun! Ready ho?</p>
+            <button class="btn-luxury" onclick="go(2, event)">Shuru Karein ➡️</button>
+        </div>
+        <div id="s2" class="card">
+            <h1>Wese To... 😜</h1>
+            <p>Aap duniya ki sab se zada tang karne wali behan ho, lekin phir bhi meri favorite ho!</p>
+            <button class="btn-luxury" onclick="go(3, event)">Next ➡️</button>
+        </div>
+        <div id="s3" class="card">
+            <h1>Meri Dua Ha 🤲</h1>
+            <p>Ke aap ki life mein kabhi koi gham na aaye aur aap hamesha aise hi hansti raho.</p>
+            <button class="btn-luxury" onclick="go(4, event)">Ameen ➡️</button>
+        </div>
+        <div id="s4" class="card">
+            <h1>Drama Queen 👸</h1>
+            <p>Maan lo ke aap pure ghar ki bari wali drama queen ho! Oscar milna chahiye aapko.</p>
+            <button class="btn-luxury" onclick="go(5, event)">Hahaha Agay ➡️</button>
+        </div>
+        <div id="s5" class="card">
+            <h1>Snack Thief! 🍫</h1>
+            <p>Mera fridge se khana chori karna band kar do ab, ab aap bari ho gayi ho! 😂</p>
+            <button class="btn-luxury" onclick="go(6, event)">Next ➡️</button>
+        </div>
+        <div id="s6" class="card">
+            <h1>Smarty Pants 🤓</h1>
+            <p>Wese dimaag to kafi hai aap mein, bas kabhi kabhi ghalat jagah use karti ho!</p>
+            <button class="btn-luxury" onclick="go(7, event)">Sach Ha Na? ➡️</button>
+        </div>
+        <div id="s7" class="card">
+            <h1>Gussa Control 🦁</h1>
+            <p>Bas thora apna gussa control kiya karo, warna dar lagta hai kabhi kabhi! 😂</p>
+            <button class="btn-luxury" onclick="go(8, event)">Next ➡️</button>
+        </div>
+        <div id="s8" class="card">
+            <h1>Future Star 🌟</h1>
+            <p>I know aap life mein boht bare kaam karogi. I am always proud of you!</p>
+            <button class="btn-luxury" onclick="go(9, event)">InshAllah ➡️</button>
+        </div>
+        <div id="s9" class="card">
+            <h1>My Support 💖</h1>
+            <p>Thank you meri har baat sunne ke liye aur mera hamesha sath dene ke liye.</p>
+            <button class="btn-luxury" onclick="go(10, event)">Best One ➡️</button>
+        </div>
+        <div id="s10" class="card">
+            <h1>Best Sister 👑</h1>
+            <p>Pooray jahan mein aap jaisi behan kisi ko nahi mil sakti (shukar ha!). 😉</p>
+            <button class="btn-luxury" onclick="go(11, event)">Hahaha ➡️</button>
+        </div>
+        <div id="s11" class="card">
+            <h1>Stay Happy 🦋</h1>
+            <p>Allah aapko har buri nazar se bachaye aur hamesha khush rakhe.</p>
+            <button class="btn-luxury" onclick="go(12, event)">Next ➡️</button>
+        </div>
+        <div id="s12" class="card">
+            <h1>One Request 🥺</h1>
+            <p>Aaj ke din to mujhse mat larna, kam se kam aaj to sakoon lene do! 😂</p>
+            <button class="btn-luxury" onclick="go(13, event)">Wish Time ➡️</button>
+        </div>
+        <div id="s13" class="card">
+            <h1 id="cake-emoji" style="font-size: 5rem;">🎂</h1>
+            <h1>Make A Wish</h1>
+            <p>Candles bujhane ke liye <b>6 baar</b> cake par zor se tap karein!</p>
+            <button class="btn-luxury" onclick="handleCakeTap(event)">TAP (<span id="tap-count">6</span>)</button>
+            <button class="btn-luxury" id="finalBtn" style="display:none; margin-top:15px;" onclick="go(14, event)">Finale ➡️</button>
+        </div>
+        <div id="s14" class="card">
+            <h1>Abdullah's Promise ❤️</h1>
+            <p>Hamesha yaad rakhna ke aapka bhai Abdullah hamesha aapke liye khara hai.</p>
+            <button class="btn-luxury" onclick="go(15, event)">The Birthday Wish ➡️</button>
+        </div>
+        <div id="s15" class="card">
+            <h1>Happy Birthday! 🎈</h1>
+            <p>May your year be filled with success, laughter, and endless love. You deserve everything!</p>
+            <h2 style="font-family:'Dancing Script'; color:var(--l); font-size: 2.2rem;">Always & Forever ❤️</h2>
+            <button class="btn-luxury" onclick="go(16, event)">Kesa Laga? 😉</button>
+        </div>
+        <div id="s16" class="card">
+            <h1 style="font-size: 3.5rem;">😜😎🔥</h1>
+            <h1>Maano Ya Na Maano!</h1>
+            <p>Aisa level wala gift poori duniya mein sirf <b>Abdullah</b> hi de sakta hai! 😎✨</p>
+            <p style="font-size: 0.9rem;">Ab jaldi se meri tareef shuru karo! 😜🤘</p>
+            <div class="from-tag">King Abdullah 😎</div>
+            <button class="btn-luxury" style="margin-top:15px; font-size: 0.7rem;" onclick="location.reload()">Replay 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let tapRemaining = 6;
+        function createFloatingEmoji() {
+            const emojis = ['🌸', '💖', '✨', '🎀', '🌷'];
+            const f = document.createElement('div');
+            f.className = 'bg-animate'; f.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            f.style.left = Math.random() * 100 + 'vw'; f.style.animationDuration = Math.random() * 3 + 2 + 's';
+            f.style.fontSize = Math.random() * 20 + 20 + 'px';
+            document.getElementById('shower-layer').appendChild(f);
+            setTimeout(() => f.remove(), 5000);
+        }
+        setInterval(createFloatingEmoji, 250);
+
+        function heavyBurst(e) {
+            confetti({ particleCount: 60, spread: 80, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight } });
+        }
+
+        function startExperience(e) {
+            e.stopPropagation();
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('countdown-screen').style.display = 'flex';
+            document.getElementById('bgMusic').play().catch((err) => {
+                alert("Gaana nahi chal saka. Check karein ke folder mein 'dhadkan.mp3' file maujood hai.");
+            });
+            let c = 10;
+            let timer = setInterval(() => {
+                c--; document.getElementById('countdown-num').innerText = c;
+                if (c === 0) { clearInterval(timer); document.getElementById('countdown-screen').style.display = 'none'; document.getElementById('s1').classList.add('active'); }
+            }, 1000);
+        }
+
+        function go(n, e) {
+            if(e) e.stopPropagation();
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+        }
+
+        function handleCakeTap(e) {
+            e.stopPropagation();
+            if (tapRemaining > 0) {
+                tapRemaining--; document.getElementById('tap-count').innerText = tapRemaining;
+                confetti({ particleCount: 40, origin: { x: 0.5, y: 0.5 } });
+                if (tapRemaining === 0) { document.getElementById('cake-emoji').innerText = '🍰'; confetti({ particleCount: 400 }); document.getElementById('finalBtn').style.display = 'block'; }
+            }
+        }
+    </script>
+</body>
+</html>
